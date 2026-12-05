@@ -1,0 +1,232 @@
+<resources>
+    <string name="app_name">Dawrak</string>
+    <string name="brand_title">دورك | Dawrak</string>
+    <string name="brand_tagline">اعرف دورك قبل ما تنزل من البيت</string>
+    <string name="brand_subtitle">إدارة طابور الحلاق وحجز المواعيد في مصر بكل بساطة وشفافية.</string>
+
+    <!-- Onboarding & Auth -->
+    <string name="onboarding_slide1_title">اعرف دورك قبل ما تنزل من البيت</string>
+    <string name="onboarding_slide1_body">تابع طابور حلاقك لحظة بلحظة واعرف قدامك كام شخص والوقت المتوقع قبل ما تتحرك.</string>
+    <string name="onboarding_slide2_title">صالونك الخاص بكود واحد</string>
+    <string name="onboarding_slide2_body">خد كود الصالون أو امسح الـ QR من حلاقك، ضيفه في حلاقيني وابدأ احجز دورك فوراً.</string>
+    <string name="onboarding_slide3_title">طابور مباشر أو معاد محدد</string>
+    <string name="onboarding_slide3_body">اختار الحلاق والخدمة سواء حجز دور دلوقتي أو معاد في وقت يناسبك بدون انتظار.</string>
+    <string name="sign_in_with_google">تسجيل الدخول بجوجل</string>
+    <string name="try_demo_mode">جرب الوضع التجريبي (Demo)</string>
+    <string name="demo_mode_subtitle">معاينة تفاعلية كاملة ببيانات صالون بوجاسر (BG2026) — معزولة عن Firebase</string>
+    <string name="demo_banner_label">الوضع التجريبي — محاكاة محلية فقط (غير متزامن بين الأجهزة)</string>
+    <string name="demo_exit">خروج من التجريبي</string>
+    <string name="choose_role_title">اختار نوع حسابك</string>
+    <string name="choose_role_subtitle">تقدر تستخدم دورك كعميل أو صاحب صالون أو حلاق معتمد من الصالون.</string>
+    <string name="role_customer">عميل</string>
+    <string name="role_customer_desc">ضيف صالونك بكود، تابع الدور المباشر، واحجز دورك أو معادك.</string>
+    <string name="role_owner">صاحب صالون</string>
+    <string name="role_owner_desc">أنشئ صالونك، أضف الحلاقين والخدمات، وأدر الطابور والمواعيد.</string>
+    <string name="role_barber">حلاق / موظف</string>
+    <string name="role_barber_desc">ادخل بكود الدعوة من صاحب الصالون أو بإيميلك المعتمد لإدارة دورك.</string>
+    <string name="display_name_label">الاسم الظاهر</string>
+    <string name="phone_optional_label">رقم الموبايل (اختياري)</string>
+    <string name="staff_invite_code_label">كود دعوة الحلاق</string>
+    <string name="staff_invite_hint">مثال: INV-8492</string>
+    <string name="continue_action">متابعة</string>
+    <string name="back_action">رجوع</string>
+    <string name="logout_action">تسجيل الخروج</string>
+    <string name="switch_language">English</string>
+    <string name="toggle_theme">تغيير المظهر</string>
+    <string name="dark_theme">الوضع الداكن</string>
+    <string name="light_theme">الوضع الفاتح</string>
+    <string name="auth_google_note">تسجيل الدخول الحقيقي يعمل عبر حساب جوجل ومزامنة Firebase الفورية.</string>
+
+    <!-- Network & Sync -->
+    <string name="offline_banner_title">لا يوجد اتصال بالإنترنت</string>
+    <string name="offline_banner_body">البيانات المعروضة قد تكون غير محدثة — أوقات الانتظار ليست مباشرة حالياً.</string>
+    <string name="live_sync_badge">متصل مباشر</string>
+    <string name="demo_local_badge">محاكاة محلية</string>
+    <string name="last_updated_format">آخر تحديث: %1$s</string>
+    <string name="estimate_disclaimer">الوقت المتوقع تقريبي وقد يتغير حسب مدة الخدمات الحالية.</string>
+
+    <!-- Customer Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_my_barbers">حلاقيني</string>
+    <string name="nav_my_bookings">حجوزاتي</string>
+    <string name="nav_notifications">الإشعارات</string>
+    <string name="nav_profile">حسابي</string>
+
+    <!-- Owner Navigation -->
+    <string name="nav_dashboard">لوحة التحكم</string>
+    <string name="nav_queue">الطابور</string>
+    <string name="nav_appointments">المواعيد</string>
+    <string name="nav_management">الإدارة</string>
+
+    <!-- Customer Home & Salons -->
+    <string name="greeting_format">أهلاً يا %1$s</string>
+    <string name="active_booking_section">دورك الحالي</string>
+    <string name="saved_salons_section">حلاقيني المحفوظين</string>
+    <string name="upcoming_appointments_section">مواعيدك القادمة</string>
+    <string name="add_salon_button">ضيف حلاق جديد</string>
+    <string name="enter_salon_code">ادخل كود الصالون</string>
+    <string name="salon_code_hint">مثال: BG2026</string>
+    <string name="scan_qr_button">امسح كود QR</string>
+    <string name="manual_entry_button">إدخال الكود يدوياً</string>
+    <string name="validate_code_button">تحقق من الكود</string>
+    <string name="confirm_add_salon">تأكيد إضافة الصالون</string>
+    <string name="salon_added_success">تم إضافة الصالون إلى حلاقيني</string>
+    <string name="remove_salon">إزالة الصالون</string>
+    <string name="remove_salon_confirm">هل تريد إزالة هذا الصالون من قائمتك؟</string>
+    <string name="view_salon">عرض الصالون</string>
+    <string name="salon_open">الصالون مفتوح</string>
+    <string name="salon_closed">الصالون مغلق</string>
+    <string name="barbers_count_format">%1$d حلاقين متاحين</string>
+    <string name="waiting_count_format">%1$d في الانتظار</string>
+    <string name="no_one_ahead">مفيش حد قدامك</string>
+    <string name="people_ahead_format">قدامك %1$d أشخاص</string>
+    <string name="one_person_ahead">قدامك شخص واحد</string>
+    <string name="your_turn_now">دورك دلوقتي</string>
+    <string name="your_turn_soon">دورك قرب</string>
+    <string name="estimated_wait">الوقت المتوقع</string>
+    <string name="minutes_format">%1$d دقيقة</string>
+    <string name="egp_format">%1$d ج.م</string>
+    <string name="expected_start_time">موعد البداية المتوقع</string>
+    <string name="next_appointment_format">أقرب معاد: %1$s</string>
+    <string name="no_salons_empty_title">لسه ماضفتش حلاقك</string>
+    <string name="no_salons_empty_body">خد كود الصالون أو امسح الـ QR من حلاقك واضغط ضيف حلاق جديد.</string>
+
+    <!-- Salon Details, Barber & Service Selection -->
+    <string name="working_hours_label">مواعيد العمل</string>
+    <string name="barbers_section">الحلاقين</string>
+    <string name="services_section">الخدمات والأسعار</string>
+    <string name="occupied_slots_section">المواعيد المحجوزة اليوم (مجهولة الهوية)</string>
+    <string name="join_live_queue">احجز دورك</string>
+    <string name="book_appointment">احجز معاد</string>
+    <string name="select_barber_title">اختار الحلاق</string>
+    <string name="select_service_title">اختار الخدمة</string>
+    <string name="review_booking_title">مراجعة الحجز</string>
+    <string name="confirm_join_queue">تأكيد حجز الدور</string>
+    <string name="confirm_appointment">تأكيد حجز المعاد</string>
+    <string name="select_date_label">اختار اليوم</string>
+    <string name="available_slots_label">الأوقات المتاحة</string>
+    <string name="no_slots_available">لا توجد أوقات متاحة في هذا اليوم</string>
+    <string name="barber_available">متاح</string>
+    <string name="barber_busy">شغال حالياً</string>
+    <string name="barber_paused">الطابور متوقف مؤقتاً</string>
+    <string name="barber_offline">غير متاح</string>
+
+    <!-- Live Queue Tracking -->
+    <string name="live_tracking_title">متابعة دورك المباشر</string>
+    <string name="ticket_number_label">رقم التذكرة</string>
+    <string name="queue_delayed_warning">الخدمة الحالية استغرقت وقت أطول — قد يوجد تأخير بسيط في الطابور.</string>
+    <string name="cancel_booking">إلغاء الحجز</string>
+    <string name="cancel_booking_confirm">هل أنت متأكد من إلغاء حجزك؟</string>
+    <string name="keep_booking">الإبقاء على الحجز</string>
+    <string name="confirm_cancel">نعم، إلغاء</string>
+
+    <!-- Bookings Tabs -->
+    <string name="tab_active">الحالي</string>
+    <string name="tab_upcoming">القادم</string>
+    <string name="tab_completed">المكتمل</string>
+    <string name="tab_cancelled">الملغي</string>
+    <string name="no_bookings_empty">لا توجد حجوزات في هذا القسم حالياً</string>
+
+    <!-- Booking Statuses -->
+    <string name="status_reserved">معاد محجوز</string>
+    <string name="status_waiting">في الانتظار</string>
+    <string name="status_checked_in">وصل الصالون</string>
+    <string name="status_called">دورك جاهز</string>
+    <string name="status_in_progress">قيد التنفيذ</string>
+    <string name="status_completed">مكتمل</string>
+    <string name="status_cancelled">ملغي</string>
+    <string name="status_skipped">تم التخطي</string>
+    <string name="status_no_show">لم يحضر</string>
+
+    <!-- Owner & Barber Workflows -->
+    <string name="create_salon_title">تسجيل صالون جديد</string>
+    <string name="salon_name_en_label">اسم الصالون بالإنجليزية</string>
+    <string name="salon_name_ar_label">اسم الصالون بالعربية</string>
+    <string name="salon_address_label">العنوان</string>
+    <string name="salon_phone_label">رقم التواصل</string>
+    <string name="opening_time_label">وقت الفتح (ساعة 24)</string>
+    <string name="closing_time_label">وقت الإغلاق (ساعة 24)</string>
+    <string name="create_salon_button">إنشاء الصالون وتوليد الكود</string>
+    <string name="owner_dashboard_title">لوحة تحكم الصالون</string>
+    <string name="kpi_today_bookings">حجوزات اليوم</string>
+    <string name="kpi_waiting">في الانتظار</string>
+    <string name="kpi_active_services">قيد التنفيذ</string>
+    <string name="kpi_available_barbers">حلاقين متاحين</string>
+    <string name="kpi_completed">مكتمل اليوم</string>
+    <string name="kpi_cancelled">ملغي</string>
+    <string name="kpi_avg_wait">متوسط الانتظار</string>
+    <string name="kpi_estimated_revenue">الإيراد المتوقع</string>
+    <string name="quick_add_walkin">إضافة عميل حضر</string>
+    <string name="quick_manage_queue">إدارة الطابور</string>
+    <string name="quick_share_code">مشاركة كود الصالون</string>
+    <string name="open_salon_action">فتح الصالون</string>
+    <string name="close_salon_action">إغلاق الصالون</string>
+
+    <!-- Queue Management Actions -->
+    <string name="action_start_service">بدء الخدمة</string>
+    <string name="action_complete_service">إنهاء الخدمة</string>
+    <string name="action_mark_arrived">تأكيد الوصول</string>
+    <string name="action_call_customer">نداء العميل</string>
+    <string name="action_skip">تخطي</string>
+    <string name="action_no_show">لم يحضر</string>
+    <string name="action_pause_queue">إيقاف الطابور</string>
+    <string name="action_resume_queue">استئناف الطابور</string>
+    <string name="add_walkin_title">إضافة عميل حضر للصالون (Walk-in)</string>
+    <string name="walkin_customer_name">اسم العميل أو وصف مختصر</string>
+    <string name="walkin_notes">ملاحظات (اختياري)</string>
+    <string name="add_walkin_confirm">إضافة للطابور</string>
+    <string name="source_app">تطبيق</string>
+    <string name="source_walkin">حضور مباشر</string>
+    <string name="source_manual">حجز يدوي</string>
+
+    <!-- Management: Staff, Services, QR -->
+    <string name="manage_staff">إدارة الحلاقين والموظفين</string>
+    <string name="manage_services">إدارة الخدمات والأسعار</string>
+    <string name="salon_code_qr_title">كود الصالون و QR</string>
+    <string name="share_code_arabic_explain">شارك الكود مع عملائك علشان يضيفوا الصالون ويتابعوا دورهم من الموبايل.</string>
+    <string name="copy_code">نسخ الكود</string>
+    <string name="share_code">مشاركة الكود</string>
+    <string name="share_qr">مشاركة صورة QR</string>
+    <string name="code_copied">تم نسخ كود الصالون</string>
+    <string name="add_barber_title">إضافة حلاق جديد</string>
+    <string name="barber_name_label">اسم الحلاق</string>
+    <string name="barber_email_optional">إيميل جوجل للحلاق (اختياري)</string>
+    <string name="generate_invite_code">إنشاء كود دعوة</string>
+    <string name="invite_code_created_format">كود دعوة الحلاق: %1$s</string>
+    <string name="add_service_title">إضافة خدمة جديدة</string>
+    <string name="service_name_ar_label">اسم الخدمة بالعربية</string>
+    <string name="service_name_en_label">اسم الخدمة بالإنجليزية</string>
+    <string name="service_duration_label">المدة المتوقعة (بالدقائق)</string>
+    <string name="service_price_label">السعر (بالجنيه المصري)</string>
+    <string name="save_action">حفظ</string>
+    <string name="cancel_action">إلغاء</string>
+
+    <!-- Barber Mode -->
+    <string name="barber_my_queue">طابوري اليوم</string>
+    <string name="barber_current_customer">العميل الحالي على الكرسي</string>
+    <string name="barber_next_customer">العميل القادم</string>
+    <string name="barber_no_active_customer">لا يوجد عميل قيد التنفيذ حالياً</string>
+    <string name="barber_no_waiting_customer">لا يوجد عملاء في الانتظار حالياً</string>
+    <string name="barber_completed_today">الخدمات المكتملة اليوم</string>
+    <string name="barber_today_appointments">مواعيد اليوم</string>
+
+    <!-- Notifications -->
+    <string name="notifications_empty">لا توجد إشعارات حالياً</string>
+    <string name="mark_all_read">تحديد الكل كمقروء</string>
+
+    <!-- Errors & Validation -->
+    <string name="error_invalid_salon_code">كود الصالون غير صحيح أو غير موجود.</string>
+    <string name="error_duplicate_salon">هذا الصالون مضاف بالفعل في قائمتك.</string>
+    <string name="error_disabled_salon">هذا الصالون غير مفعل حالياً.</string>
+    <string name="error_salon_closed">الصالون مغلق حالياً ولا يمكن الحجز.</string>
+    <string name="error_barber_unavailable">الحلاق غير متاح أو الطابور متوقف مؤقتاً.</string>
+    <string name="error_duplicate_booking">لديك حجز نشط بالفعل في هذا الصالون.</string>
+    <string name="error_barber_busy_already">الحلاق يخدم عميل آخر حالياً — أنهِ الخدمة الحالية أولاً.</string>
+    <string name="error_slot_conflict">هذا الموعد محجوز بالفعل أو يتعارض مع حجز آخر.</string>
+    <string name="error_past_appointment">لا يمكن حجز موعد في وقت سابق.</string>
+    <string name="error_camera_permission_denied">يلزم إذن الكاميرا لمسح كود QR، ويمكنك إدخال الكود يدوياً.</string>
+    <string name="error_generic">حدث خطأ غير متوقع، حاول مرة أخرى.</string>
+    <string name="retry_action">إعادة المحاولة</string>
+    <string name="loading_label">جاري التحميل...</string>
+    <string name="pick_salon_photo">اختيار صورة للصالون</string>
+</resources>

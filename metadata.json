@@ -1,0 +1,6 @@
+{
+  "name": "Dawrak",
+  "description": "Real-time Egyptian barber queue management and appointment booking app (دورك)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

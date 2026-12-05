@@ -1,0 +1,232 @@
+<resources>
+    <string name="app_name">Dawrak</string>
+    <string name="brand_title">Dawrak | دورك</string>
+    <string name="brand_tagline">Know your turn before leaving home</string>
+    <string name="brand_subtitle">Simple, real-time barber queue tracking and appointment booking for Egypt.</string>
+
+    <!-- Onboarding & Auth -->
+    <string name="onboarding_slide1_title">Know your turn before leaving home</string>
+    <string name="onboarding_slide1_body">Track your barber\'s live queue in real time and see how many people are ahead before heading out.</string>
+    <string name="onboarding_slide2_title">Your barber, one private code</string>
+    <string name="onboarding_slide2_body">Get a Salon Code or scan the QR from your barber, save them in My Barbers, and book remotely.</string>
+    <string name="onboarding_slide3_title">Live queue or scheduled slot</string>
+    <string name="onboarding_slide3_body">Pick your barber and service to join the live queue right now or reserve an appointment slot.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="try_demo_mode">Try Interactive Demo Mode</string>
+    <string name="demo_mode_subtitle">Full preview with Bo Gasser Barber (BG2026) — isolated from Firebase</string>
+    <string name="demo_banner_label">Demo Mode — Local Simulation Only (Not Multi-Device Sync)</string>
+    <string name="demo_exit">Exit Demo</string>
+    <string name="choose_role_title">Choose your account role</string>
+    <string name="choose_role_subtitle">Use Dawrak as a Customer, Salon Owner, or Owner-authorized Barber.</string>
+    <string name="role_customer">Customer</string>
+    <string name="role_customer_desc">Add your barber via code, track live queues, and book turns or appointments.</string>
+    <string name="role_owner">Salon Owner</string>
+    <string name="role_owner_desc">Create your salon, manage barbers &amp; services, share QR code, and run queues.</string>
+    <string name="role_barber">Barber / Staff</string>
+    <string name="role_barber_desc">Join with your owner\'s Staff Invite Code or authorized Google email.</string>
+    <string name="display_name_label">Display Name</string>
+    <string name="phone_optional_label">Phone Number (Optional)</string>
+    <string name="staff_invite_code_label">Staff Invite Code</string>
+    <string name="staff_invite_hint">e.g. INV-8492</string>
+    <string name="continue_action">Continue</string>
+    <string name="back_action">Back</string>
+    <string name="logout_action">Sign Out</string>
+    <string name="switch_language">العربية</string>
+    <string name="toggle_theme">Appearance</string>
+    <string name="dark_theme">Dark Theme</string>
+    <string name="light_theme">Light Theme</string>
+    <string name="auth_google_note">Real accounts use Google Sign-In with live Firebase Firestore synchronization.</string>
+
+    <!-- Network & Sync -->
+    <string name="offline_banner_title">No internet connection</string>
+    <string name="offline_banner_body">Displayed data may be outdated — waiting times are not live while offline.</string>
+    <string name="live_sync_badge">Live Sync</string>
+    <string name="demo_local_badge">Local Demo</string>
+    <string name="last_updated_format">Last updated: %1$s</string>
+    <string name="estimate_disclaimer">Waiting times are estimates and may change based on ongoing services.</string>
+
+    <!-- Customer Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_my_barbers">My Barbers</string>
+    <string name="nav_my_bookings">My Bookings</string>
+    <string name="nav_notifications">Alerts</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Owner Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_queue">Queue</string>
+    <string name="nav_appointments">Schedule</string>
+    <string name="nav_management">Manage</string>
+
+    <!-- Customer Home & Salons -->
+    <string name="greeting_format">Welcome, %1$s</string>
+    <string name="active_booking_section">Your Active Turn</string>
+    <string name="saved_salons_section">My Saved Barbers</string>
+    <string name="upcoming_appointments_section">Upcoming Appointments</string>
+    <string name="add_salon_button">Add New Barber</string>
+    <string name="enter_salon_code">Enter Salon Code</string>
+    <string name="salon_code_hint">e.g. BG2026</string>
+    <string name="scan_qr_button">Scan QR Code</string>
+    <string name="manual_entry_button">Enter Code Manually</string>
+    <string name="validate_code_button">Verify Code</string>
+    <string name="confirm_add_salon">Confirm &amp; Add Salon</string>
+    <string name="salon_added_success">Salon added to My Barbers</string>
+    <string name="remove_salon">Remove Salon</string>
+    <string name="remove_salon_confirm">Remove this salon from your personal list?</string>
+    <string name="view_salon">View Salon</string>
+    <string name="salon_open">Salon Open</string>
+    <string name="salon_closed">Salon Closed</string>
+    <string name="barbers_count_format">%1$d barbers available</string>
+    <string name="waiting_count_format">%1$d waiting</string>
+    <string name="no_one_ahead">No one ahead of you</string>
+    <string name="people_ahead_format">%1$d people ahead</string>
+    <string name="one_person_ahead">1 person ahead</string>
+    <string name="your_turn_now">It\'s your turn now</string>
+    <string name="your_turn_soon">Your turn is approaching</string>
+    <string name="estimated_wait">Estimated wait</string>
+    <string name="minutes_format">%1$d min</string>
+    <string name="egp_format">EGP %1$d</string>
+    <string name="expected_start_time">Expected start time</string>
+    <string name="next_appointment_format">Next slot: %1$s</string>
+    <string name="no_salons_empty_title">No barbers saved yet</string>
+    <string name="no_salons_empty_body">Ask your barber for their Salon Code or QR and tap Add New Barber.</string>
+
+    <!-- Salon Details, Barber & Service Selection -->
+    <string name="working_hours_label">Working Hours</string>
+    <string name="barbers_section">Barbers</string>
+    <string name="services_section">Services &amp; Prices</string>
+    <string name="occupied_slots_section">Occupied Slots Today (Anonymous)</string>
+    <string name="join_live_queue">Join Live Queue</string>
+    <string name="book_appointment">Book Appointment</string>
+    <string name="select_barber_title">Select Barber</string>
+    <string name="select_service_title">Select Service</string>
+    <string name="review_booking_title">Review Booking</string>
+    <string name="confirm_join_queue">Confirm Live Queue</string>
+    <string name="confirm_appointment">Confirm Appointment</string>
+    <string name="select_date_label">Select Date</string>
+    <string name="available_slots_label">Available Time Slots</string>
+    <string name="no_slots_available">No available slots on this date</string>
+    <string name="barber_available">Available</string>
+    <string name="barber_busy">In Service</string>
+    <string name="barber_paused">Queue Paused</string>
+    <string name="barber_offline">Unavailable</string>
+
+    <!-- Live Queue Tracking -->
+    <string name="live_tracking_title">Live Queue Tracking</string>
+    <string name="ticket_number_label">Ticket Number</string>
+    <string name="queue_delayed_warning">Current service is running over time — the queue may be slightly delayed.</string>
+    <string name="cancel_booking">Cancel Booking</string>
+    <string name="cancel_booking_confirm">Are you sure you want to cancel your booking?</string>
+    <string name="keep_booking">Keep Booking</string>
+    <string name="confirm_cancel">Yes, Cancel</string>
+
+    <!-- Bookings Tabs -->
+    <string name="tab_active">Active</string>
+    <string name="tab_upcoming">Upcoming</string>
+    <string name="tab_completed">Completed</string>
+    <string name="tab_cancelled">Cancelled</string>
+    <string name="no_bookings_empty">No bookings in this tab</string>
+
+    <!-- Booking Statuses -->
+    <string name="status_reserved">Reserved</string>
+    <string name="status_waiting">Waiting</string>
+    <string name="status_checked_in">Checked In</string>
+    <string name="status_called">Called</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_skipped">Skipped</string>
+    <string name="status_no_show">No-Show</string>
+
+    <!-- Owner & Barber Workflows -->
+    <string name="create_salon_title">Register Your Salon</string>
+    <string name="salon_name_en_label">Salon Name (English)</string>
+    <string name="salon_name_ar_label">Salon Name (Arabic)</string>
+    <string name="salon_address_label">Address</string>
+    <string name="salon_phone_label">Contact Phone</string>
+    <string name="opening_time_label">Opening Hour (24h)</string>
+    <string name="closing_time_label">Closing Hour (24h)</string>
+    <string name="create_salon_button">Create Salon &amp; Generate Code</string>
+    <string name="owner_dashboard_title">Salon Dashboard</string>
+    <string name="kpi_today_bookings">Today\'s Bookings</string>
+    <string name="kpi_waiting">Waiting</string>
+    <string name="kpi_active_services">Active Cuts</string>
+    <string name="kpi_available_barbers">Available Barbers</string>
+    <string name="kpi_completed">Completed</string>
+    <string name="kpi_cancelled">Cancelled</string>
+    <string name="kpi_avg_wait">Est. Wait</string>
+    <string name="kpi_estimated_revenue">Est. Revenue</string>
+    <string name="quick_add_walkin">Add Walk-in</string>
+    <string name="quick_manage_queue">Manage Queue</string>
+    <string name="quick_share_code">Share Salon Code</string>
+    <string name="open_salon_action">Open Salon</string>
+    <string name="close_salon_action">Close Salon</string>
+
+    <!-- Queue Management Actions -->
+    <string name="action_start_service">Start Service</string>
+    <string name="action_complete_service">Complete Service</string>
+    <string name="action_mark_arrived">Mark Arrived</string>
+    <string name="action_call_customer">Call Customer</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_no_show">No-Show</string>
+    <string name="action_pause_queue">Pause Queue</string>
+    <string name="action_resume_queue">Resume Queue</string>
+    <string name="add_walkin_title">Add Walk-in Customer</string>
+    <string name="walkin_customer_name">Customer Name or Label</string>
+    <string name="walkin_notes">Notes (Optional)</string>
+    <string name="add_walkin_confirm">Add to Queue</string>
+    <string name="source_app">App</string>
+    <string name="source_walkin">Walk-in</string>
+    <string name="source_manual">Manual</string>
+
+    <!-- Management: Staff, Services, QR -->
+    <string name="manage_staff">Manage Barbers &amp; Staff</string>
+    <string name="manage_services">Manage Services &amp; Prices</string>
+    <string name="salon_code_qr_title">Salon Code &amp; QR</string>
+    <string name="share_code_arabic_explain">شارك الكود مع عملائك علشان يضيفوا الصالون ويتابعوا دورهم من الموبايل.</string>
+    <string name="copy_code">Copy Code</string>
+    <string name="share_code">Share Code</string>
+    <string name="share_qr">Share QR Image</string>
+    <string name="code_copied">Salon code copied</string>
+    <string name="add_barber_title">Add New Barber</string>
+    <string name="barber_name_label">Barber Name</string>
+    <string name="barber_email_optional">Barber Google Email (Optional)</string>
+    <string name="generate_invite_code">Generate Invite Code</string>
+    <string name="invite_code_created_format">Staff Invite Code: %1$s</string>
+    <string name="add_service_title">Add New Service</string>
+    <string name="service_name_ar_label">Service Name (Arabic)</string>
+    <string name="service_name_en_label">Service Name (English)</string>
+    <string name="service_duration_label">Duration (minutes)</string>
+    <string name="service_price_label">Price (EGP)</string>
+    <string name="save_action">Save</string>
+    <string name="cancel_action">Cancel</string>
+
+    <!-- Barber Mode -->
+    <string name="barber_my_queue">My Queue Today</string>
+    <string name="barber_current_customer">Current Customer in Chair</string>
+    <string name="barber_next_customer">Next Customer</string>
+    <string name="barber_no_active_customer">No customer currently in service</string>
+    <string name="barber_no_waiting_customer">No customers waiting in queue</string>
+    <string name="barber_completed_today">Completed Today</string>
+    <string name="barber_today_appointments">Today\'s Appointments</string>
+
+    <!-- Notifications -->
+    <string name="notifications_empty">No notifications yet</string>
+    <string name="mark_all_read">Mark all read</string>
+
+    <!-- Errors & Validation -->
+    <string name="error_invalid_salon_code">Salon code is invalid or not found.</string>
+    <string name="error_duplicate_salon">This salon is already in your list.</string>
+    <string name="error_disabled_salon">This salon is currently disabled.</string>
+    <string name="error_salon_closed">Salon is currently closed for new bookings.</string>
+    <string name="error_barber_unavailable">Barber is unavailable or queue is paused.</string>
+    <string name="error_duplicate_booking">You already have an active booking at this salon.</string>
+    <string name="error_barber_busy_already">Barber is already serving another customer — complete the active service first.</string>
+    <string name="error_slot_conflict">This time slot is already taken or overlaps another booking.</string>
+    <string name="error_past_appointment">Cannot book an appointment in the past.</string>
+    <string name="error_camera_permission_denied">Camera permission is needed to scan QR codes. You can enter the code manually instead.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="retry_action">Retry</string>
+    <string name="loading_label">Loading...</string>
+    <string name="pick_salon_photo">Choose Salon Photo</string>
+</resources>
