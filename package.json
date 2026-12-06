@@ -1,0 +1,13 @@
+{
+  "name": "dawrak-firestore-rules-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Firestore Emulator security rules verification suite for Dawrak Android",
+  "scripts": {
+    "test:rules": "firebase emulators:exec --only firestore --project demo-no-project \"node --test firestore.test.js\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.1",
+    "firebase-tools": "^15.37.0"
+  }
+}

@@ -36,6 +36,7 @@
     <string name="dark_theme">Dark Theme</string>
     <string name="light_theme">Light Theme</string>
     <string name="auth_google_note">Real accounts use Google Sign-In with live Firebase Firestore synchronization.</string>
+    <string name="firebase_not_configured_notice">Firebase is not configured in this build. Use Interactive Demo Mode right away, or add google-services.json and firestore_database_id to enable Google Sign-In and live sync.</string>
 
     <!-- Network & Sync -->
     <string name="offline_banner_title">No internet connection</string>

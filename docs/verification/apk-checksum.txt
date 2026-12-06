@@ -1,0 +1,4 @@
+APK Path: app/build/outputs/apk/debug/app-debug.apk
+Size (bytes): 29251052
+Size (human): 28M
+SHA-256: 0ac9583f4266672f30494ec1b44bbd055321a148f0e3e75075aaf7a22616b702  app/build/outputs/apk/debug/app-debug.apk

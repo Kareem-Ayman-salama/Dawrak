@@ -1,0 +1,234 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function isSalonOwner(salonId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/salons/$(salonId))
+        && get(/databases/$(database)/documents/salons/$(salonId)).data.ownerId == uid();
+    }
+
+    function isSalonStaff(salonId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/salons/$(salonId))
+        && (
+          get(/databases/$(database)/documents/salons/$(salonId)).data.ownerId == uid()
+          || uid() in get(/databases/$(database)/documents/salons/$(salonId)).data.staffUids
+        );
+    }
+
+    function isValidUserRoleWrite(data) {
+      return data.role == 'CUSTOMER'
+        || (
+          data.role == 'OWNER'
+          && (
+            data.managedSalonId == ''
+            || isSalonOwner(data.managedSalonId)
+          )
+        )
+        || (
+          data.role == 'BARBER'
+          && data.managedSalonId is string
+          && data.managedSalonId != ''
+          && isSalonStaff(data.managedSalonId)
+        );
+    }
+
+    function isTerminalBookingStatus(status) {
+      return status in ['COMPLETED', 'CANCELLED', 'NO_SHOW', 'SKIPPED'];
+    }
+
+    // ==================== USERS ====================
+    match /users/{userId} {
+      allow get: if isSignedIn() && uid() == userId;
+      allow list: if false;
+      allow create: if isSignedIn()
+        && uid() == userId
+        && request.resource.data.userId == userId
+        && isValidUserRoleWrite(request.resource.data);
+      allow update: if isSignedIn()
+        && uid() == userId
+        && request.resource.data.userId == resource.data.userId
+        && isValidUserRoleWrite(request.resource.data);
+      allow delete: if false;
+
+      match /savedSalons/{salonId} {
+        allow read, create, update, delete: if isSignedIn() && uid() == userId;
+      }
+
+      match /notifications/{notificationId} {
+        allow read: if isSignedIn() && uid() == userId;
+        allow create: if isSignedIn()
+          && request.resource.data.userId == userId
+          && (
+            uid() == userId
+            || isSalonStaff(request.resource.data.salonId)
+          );
+        allow update: if isSignedIn()
+          && uid() == userId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+        allow delete: if false;
+      }
+    }
+
+    // ==================== SALON CODES (NO LISTING) ====================
+    match /salonCodes/{code} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && !exists(/databases/$(database)/documents/salonCodes/$(code))
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.salonId is string
+        && request.resource.data.salonId.size() > 0;
+      allow update: if isSignedIn() && resource.data.ownerId == uid();
+      allow delete: if false;
+    }
+
+    // ==================== STAFF INVITES ====================
+    match /staffInvites/{code} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn() && resource.data.ownerId == uid();
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == uid()
+        && isSalonOwner(request.resource.data.salonId)
+        && request.resource.data.redeemed == false;
+      allow update: if isSignedIn() && (
+        resource.data.ownerId == uid()
+        || (
+          resource.data.redeemed == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['redeemed', 'redeemedByUid'])
+          && request.resource.data.redeemed == true
+          && request.resource.data.redeemedByUid == uid()
+          && (
+            resource.data.targetEmail == ''
+            || (
+              request.auth.token.email_verified == true
+              && request.auth.token.email == resource.data.targetEmail
+            )
+          )
+        )
+      );
+      allow delete: if isSignedIn() && resource.data.ownerId == uid();
+    }
+
+    // ==================== SALONS & SUBCOLLECTIONS ====================
+    match /salons/{salonId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == uid()
+        && uid() in request.resource.data.staffUids;
+      allow update: if isSignedIn() && (
+        resource.data.ownerId == uid()
+        || (
+          // Customer booking / queue join increments ticketSequence
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ticketSequence', 'updatedAt'])
+          && request.resource.data.ticketSequence == resource.data.ticketSequence + 1
+        )
+        || (
+          // Staff invite redemption appends uid to staffUids
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['staffUids', 'lastRedeemedInviteCode', 'updatedAt'])
+          && request.resource.data.lastRedeemedInviteCode is string
+          && exists(/databases/$(database)/documents/staffInvites/$(request.resource.data.lastRedeemedInviteCode))
+          && get(/databases/$(database)/documents/staffInvites/$(request.resource.data.lastRedeemedInviteCode)).data.salonId == salonId
+          && uid() in request.resource.data.staffUids
+        )
+      );
+      allow delete: if false;
+
+      match /barbers/{barberId} {
+        allow read: if isSignedIn();
+        allow create: if isSalonOwner(salonId) && request.resource.data.salonId == salonId;
+        allow update: if isSignedIn() && (
+          isSalonOwner(salonId)
+          || (
+            // Linked barber may only toggle own availability and pause state
+            resource.data.staffUid == uid()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['available', 'paused', 'updatedAt'])
+          )
+          || (
+            // Invite redemption links staffUid once when unlinked
+            resource.data.staffUid == ''
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['staffUid', 'updatedAt'])
+            && request.resource.data.staffUid == uid()
+          )
+        );
+        allow delete: if isSalonOwner(salonId);
+      }
+
+      match /services/{serviceId} {
+        allow read: if isSignedIn();
+        allow create, update, delete: if isSalonOwner(salonId);
+      }
+
+      match /queueStates/{barberId} {
+        allow read: if isSignedIn();
+        allow create, update: if isSignedIn() && request.resource.data.salonId == salonId;
+        allow delete: if isSalonOwner(salonId);
+      }
+
+      match /appointmentSlots/{slotKey} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn()
+          && request.resource.data.salonId == salonId
+          && request.resource.data.active == true;
+        allow update: if isSignedIn() && (
+          isSalonStaff(salonId)
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+            && request.resource.data.active == false
+          )
+        );
+        allow delete: if isSalonOwner(salonId);
+      }
+    }
+
+    // ==================== BOOKINGS (STRICT PII ISOLATION) ====================
+    match /bookings/{bookingId} {
+      allow read: if isSignedIn() && (
+        resource.data.customerId == uid()
+        || resource.data.salonOwnerId == uid()
+        || uid() in resource.data.salonStaffUids
+      );
+
+      allow create: if isSignedIn() && (
+        (
+          request.resource.data.customerId == uid()
+          && request.resource.data.status in ['WAITING', 'RESERVED']
+        )
+        || (
+          isSalonStaff(request.resource.data.salonId)
+          && request.resource.data.status in ['CHECKED_IN', 'RESERVED', 'WAITING']
+        )
+      );
+
+      allow update: if isSignedIn()
+        && !isTerminalBookingStatus(resource.data.status)
+        && (
+          (
+            // Customer self-cancel only
+            resource.data.customerId == uid()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+            && request.resource.data.status == 'CANCELLED'
+            && resource.data.status in ['WAITING', 'RESERVED', 'CHECKED_IN', 'CALLED']
+          )
+          || (
+            // Owner or salon staff workflow state updates
+            (resource.data.salonOwnerId == uid() || uid() in resource.data.salonStaffUids)
+            && request.resource.data.customerId == resource.data.customerId
+            && request.resource.data.salonId == resource.data.salonId
+          )
+        );
+
+      allow delete: if false;
+    }
+  }
+}

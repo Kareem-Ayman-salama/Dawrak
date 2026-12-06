@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dawrak.app.BookingAndSlotValidationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T11:46:21.449Z" hostname="localhost" time="0.098">
+  <properties/>
+  <testcase name="rbac denies customer from managing salon or barber queues" classname="com.dawrak.app.BookingAndSlotValidationTest" time="0.07"/>
+  <testcase name="salon code normalization and format validation" classname="com.dawrak.app.BookingAndSlotValidationTest" time="0.002"/>
+  <testcase name="prevents barber from serving two customers simultaneously" classname="com.dawrak.app.BookingAndSlotValidationTest" time="0.001"/>
+  <testcase name="join live queue blocks closed salon, paused barber, and duplicate active booking" classname="com.dawrak.app.BookingAndSlotValidationTest" time="0.0"/>
+  <testcase name="appointment slot engine rejects past times, breaks, and overlapping bookings" classname="com.dawrak.app.BookingAndSlotValidationTest" time="0.01"/>
+  <testcase name="terminal booking states cannot transition further" classname="com.dawrak.app.BookingAndSlotValidationTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

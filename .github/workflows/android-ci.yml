@@ -2,12 +2,14 @@ name: Android CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, "fix/**" ]
   pull_request:
     branches: [ main, develop ]
+  workflow_dispatch:
 
 jobs:
-  build-and-test:
+  android-build-and-test:
+    name: Android Build & Unit/Robolectric Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,8 +24,81 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Run Unit & Robolectric Tests
+      - name: Generate ephemeral local debug keystore
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Run Android Unit & Robolectric Tests
         run: ./gradlew :app:testDebugUnitTest --stacktrace
 
-      - name: Assemble Debug APK
+      - name: Assemble Credential-Free Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Compute Debug APK Size & SHA-256 Checksum
+        run: |
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          sha256sum app/build/outputs/apk/debug/app-debug.apk | tee app/build/outputs/apk/debug/app-debug.apk.sha256
+
+      - name: Upload Debug APK & Checksum Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dawrak-debug-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/app-debug.apk.sha256
+          if-no-files-found: error
+
+      - name: Upload Android Test Reports (XML & HTML)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dawrak-android-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+
+  firestore-rules-tests:
+    name: Firestore Emulator Security Rules Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Required by Firestore Emulator)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Firestore Rules Test Dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Execute Firestore Emulator Security Rules Suite
+        shell: bash
+        run: |
+          set -o pipefail
+          npx firebase emulators:exec --only firestore --project demo-no-project "node --test firestore.test.js" | tee firestore-rules-test-output.txt
+
+      - name: Upload Firestore Rules Test Output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dawrak-firestore-rules-report
+          path: firestore-rules-test-output.txt
+          if-no-files-found: warn

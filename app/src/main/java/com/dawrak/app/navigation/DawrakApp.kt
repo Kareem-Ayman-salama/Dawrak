@@ -66,6 +66,7 @@ import com.dawrak.app.core.PreferencesManager
 import com.dawrak.app.core.ProvideDawrakLocale
 import com.dawrak.app.core.UserPreferences
 import com.dawrak.app.core.dawrakString
+import com.dawrak.app.data.firebase.FirebaseRuntimeGate
 import com.dawrak.app.data.model.BookingSource
 import com.dawrak.app.data.model.BookingStatus
 import com.dawrak.app.data.model.UserProfile
@@ -100,13 +101,6 @@ import com.dawrak.app.ui.theme.DawrakThemeTokens
 import com.dawrak.app.ui.viewmodel.DawrakSessionViewModel
 import com.dawrak.app.ui.viewmodel.UiState
 import com.example.R
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseUser
-import com.google.firebase.auth.auth
-import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
@@ -139,28 +133,30 @@ private data class NavTabItem(
     val badgeCount: Int = 0
 )
 
-private fun FirebaseAuth.authStateFlow(): Flow<FirebaseUser?> = callbackFlow {
-    val listener = FirebaseAuth.AuthStateListener { trySend(it.currentUser) }
-    addAuthStateListener(listener)
-    awaitClose { removeAuthStateListener(listener) }
-}
-
 @Composable
 fun DawrakApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val preferencesManager = remember(context) { PreferencesManager(context.applicationContext) }
     val connectivityMonitor = remember(context) { ConnectivityMonitor(context.applicationContext) }
-    val credentialManager = remember(context) { CredentialManager.create(context) }
+
+    val isFirebaseConfigured = remember(context) {
+        FirebaseRuntimeGate.isLiveFirebaseConfigured(context)
+    }
 
     val prefs by preferencesManager.preferencesFlow.collectAsStateWithLifecycle(initialValue = UserPreferences())
     val isOnline by connectivityMonitor.observeOnlineStatus().collectAsStateWithLifecycle(initialValue = true)
-    val firebaseUser by remember { Firebase.auth.authStateFlow() }
-        .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
+    val initialFirebaseUser = remember(context, isFirebaseConfigured) {
+        FirebaseRuntimeGate.currentUserOrNull(context)
+    }
+    val firebaseUser by remember(context, isFirebaseConfigured) {
+        FirebaseRuntimeGate.authStateFlowOrNull(context)
+    }.collectAsStateWithLifecycle(initialValue = initialFirebaseUser)
 
-    // Singleton local demo repository shared across Demo role switches (Customer <-> Owner <-> Barber)
+    // Singleton local demo repository shared across Demo role switches (Customer <-> Owner <-> Barber).
+    // FirestoreDawrakRepository is intentionally NOT instantiated here so Demo Mode and cold launches
+    // remain 100% independent of Firebase initialization.
     val demoRepository = remember { DemoDawrakRepository() }
-    val liveRepository = remember(context) { FirestoreDawrakRepository(context.applicationContext) }
 
     DawrakTheme(darkTheme = prefs.darkTheme) {
         ProvideDawrakLocale(language = prefs.language) {
@@ -187,10 +183,11 @@ fun DawrakApp() {
                     )
                 }
             } else {
-                val user = firebaseUser
+                val user = if (isFirebaseConfigured) firebaseUser else null
                 if (user == null) {
                     WelcomeAuthScreen(
                         isDarkTheme = prefs.darkTheme,
+                        isFirebaseConfigured = isFirebaseConfigured,
                         onToggleTheme = { scope.launch { preferencesManager.setDarkTheme(!prefs.darkTheme) } },
                         onToggleLanguage = { scope.launch { preferencesManager.toggleLanguage(prefs.language) } },
                         onGoogleAuthSuccess = { /* authStateFlow updates automatically */ },
@@ -202,6 +199,10 @@ fun DawrakApp() {
                         }
                     )
                 } else {
+                    val liveRepository = remember(context, user.uid) {
+                        FirestoreDawrakRepository(context.applicationContext)
+                    }
+                    val credentialManager = remember(context) { CredentialManager.create(context) }
                     key("live_${user.uid}") {
                         AuthenticatedDawrakHost(
                             sessionKey = "live_${user.uid}",

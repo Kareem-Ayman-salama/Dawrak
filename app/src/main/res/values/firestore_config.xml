@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Named Cloud Firestore database ID for live Firebase synchronization.
+        Left intentionally blank for credential-free builds, CI, and Demo Mode.
+        To enable live Firebase sync, provide app/google-services.json and set
+        your real Cloud Firestore database ID here (e.g. "your-database-id").
+    -->
+    <string name="firestore_database_id" translatable="false"></string>
+</resources>

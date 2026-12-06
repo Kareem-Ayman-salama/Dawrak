@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dawrak.app.QueueCalculationEngineTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T11:46:33.753Z" hostname="localhost" time="0.007">
+  <properties/>
+  <testcase name="reserved fixed appointment blocks overlap and shifts waiting customer after appointment" classname="com.dawrak.app.QueueCalculationEngineTest" time="0.005"/>
+  <testcase name="empty queue returns zero wait and zero waiting customers" classname="com.dawrak.app.QueueCalculationEngineTest" time="0.0"/>
+  <testcase name="active service overrun sets delayed flag and clamps remaining minutes to zero" classname="com.dawrak.app.QueueCalculationEngineTest" time="0.001"/>
+  <testcase name="active service plus waiting queue sums remaining and queued durations accurately" classname="com.dawrak.app.QueueCalculationEngineTest" time="0.0"/>
+  <testcase name="barber break window shifts live queue beyond break" classname="com.dawrak.app.QueueCalculationEngineTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

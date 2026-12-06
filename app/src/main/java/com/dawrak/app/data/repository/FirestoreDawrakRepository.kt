@@ -1,6 +1,7 @@
 package com.dawrak.app.data.repository
 
 import android.content.Context
+import com.dawrak.app.data.firebase.FirebaseRuntimeGate
 import com.dawrak.app.data.firebase.OperationType
 import com.dawrak.app.data.firebase.handleFirestoreError
 import com.dawrak.app.data.model.AppointmentSlot
@@ -24,7 +25,6 @@ import com.dawrak.app.domain.queue.BookingStateMachine
 import com.dawrak.app.domain.queue.QueueCalculationEngine
 import com.dawrak.app.domain.queue.ValidationOutcome
 import com.dawrak.app.utils.CairoTimeUtils
-import com.example.R
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
@@ -58,7 +58,11 @@ class FirestoreDawrakRepository(
 
     constructor(context: Context) : this(
         FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id)
+            FirebaseRuntimeGate.getDatabaseId(context).also { dbId ->
+                require(dbId.isNotBlank()) {
+                    "Firebase Firestore database ID is not configured in firestore_config.xml."
+                }
+            }
         )
     )
 

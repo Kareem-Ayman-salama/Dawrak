@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dawrak.app.DawrakDemoFlowRobolectricTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T11:46:21.781Z" hostname="localhost" time="11.873">
+  <properties/>
+  <testcase name="welcome screen renders without firebase and handles google sign in click gracefully" classname="com.dawrak.app.DawrakDemoFlowRobolectricTest" time="9.125"/>
+  <testcase name="demo mode launches without firebase and switches cleanly across customer owner and barber roles" classname="com.dawrak.app.DawrakDemoFlowRobolectricTest" time="2.189"/>
+  <testcase name="firebase runtime config degrades safely when google services are absent" classname="com.dawrak.app.DawrakDemoFlowRobolectricTest" time="0.104"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

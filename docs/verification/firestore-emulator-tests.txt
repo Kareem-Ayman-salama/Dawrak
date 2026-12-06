@@ -1,0 +1,89 @@
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-no-project", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node --test firestore.test.js
+TAP version 13
+# [2026-12-06T11:46:57.971Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:58.290Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# Subtest: 1. Unauthenticated users are denied all reads and writes
+ok 1 - 1. Unauthenticated users are denied all reads and writes
+  ---
+  duration_ms: 1859.464046
+  type: 'test'
+  ...
+# [2026-12-06T11:46:58.572Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:58.658Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:58.659Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# Subtest: 2. Strict PII isolation: Customer Bob cannot read Alice's booking or list all bookings
+ok 2 - 2. Strict PII isolation: Customer Bob cannot read Alice's booking or list all bookings
+  ---
+  duration_ms: 396.927528
+  type: 'test'
+  ...
+# [2026-12-06T11:46:58.945Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.012Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# Subtest: 3. SalonCode exact lookup works, listing all codes is blocked (no marketplace scraping)
+ok 3 - 3. SalonCode exact lookup works, listing all codes is blocked (no marketplace scraping)
+  ---
+  duration_ms: 133.632034
+  type: 'test'
+  ...
+# [2026-12-06T11:46:59.076Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.133Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.201Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x85f549e6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L53:24 for 'create' @ L53, evaluation error at L57:24 for 'update' @ L57, false for 'create' @ L53
+# Subtest: 4. Customer cannot self-promote to BARBER without owner authorization
+ok 4 - 4. Customer cannot self-promote to BARBER without owner authorization
+  ---
+  duration_ms: 156.652292
+  type: 'test'
+  ...
+# [2026-12-06T11:46:59.232Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.287Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.287Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.344Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x85f549e9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L103:24 for 'update' @ L103, false for 'update' @ L103
+# Subtest: 5. Staff invite redemption enforces email_verified and targetEmail match
+ok 5 - 5. Staff invite redemption enforces email_verified and targetEmail match
+  ---
+  duration_ms: 153.08301
+  type: 'test'
+  ...
+# [2026-12-06T11:46:59.385Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.437Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.438Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.545Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x85f549ee error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L150:26 for 'update' @ L150, false for 'update' @ L150
+# Subtest: 6. Owner & Barber staff queries and barber availability toggle parity
+ok 6 - 6. Owner & Barber staff queries and barber availability toggle parity
+  ---
+  duration_ms: 171.675921
+  type: 'test'
+  ...
+# [2026-12-06T11:46:59.559Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.607Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.608Z]  @firebase/firestore: Firestore (12.19.0): You are overriding the original host. If you did not intend to override your settings, use {merge: true}.
+# [2026-12-06T11:46:59.639Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x85f549f0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L213:24 for 'update' @ L213, false for 'update' @ L213
+# Subtest: 7. Terminal state locking prevents mutating COMPLETED bookings and allows customer cancel on WAITING
+ok 7 - 7. Terminal state locking prevents mutating COMPLETED bookings and allows customer cancel on WAITING
+  ---
+  duration_ms: 123.979531
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3422.55261
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

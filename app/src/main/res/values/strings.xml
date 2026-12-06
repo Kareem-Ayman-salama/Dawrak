@@ -36,6 +36,7 @@
     <string name="dark_theme">الوضع الداكن</string>
     <string name="light_theme">الوضع الفاتح</string>
     <string name="auth_google_note">تسجيل الدخول الحقيقي يعمل عبر حساب جوجل ومزامنة Firebase الفورية.</string>
+    <string name="firebase_not_configured_notice">إعدادات Firebase غير مفعّلة في هذه النسخة. يمكنك استخدام الوضع التجريبي التفاعلي الآن أو إضافة ملف google-services.json لتفعيل تسجيل الدخول والمزامنة المباشرة.</string>
 
     <!-- Network & Sync -->
     <string name="offline_banner_title">لا يوجد اتصال بالإنترنت</string>

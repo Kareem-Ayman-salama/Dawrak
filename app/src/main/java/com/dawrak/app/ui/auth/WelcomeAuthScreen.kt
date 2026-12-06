@@ -67,6 +67,7 @@ import com.example.R
 @Composable
 fun WelcomeAuthScreen(
     isDarkTheme: Boolean,
+    isFirebaseConfigured: Boolean = true,
     onToggleTheme: () -> Unit,
     onToggleLanguage: () -> Unit,
     onGoogleAuthSuccess: () -> Unit,
@@ -74,9 +75,12 @@ fun WelcomeAuthScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
+    val credentialManager = remember(context, isFirebaseConfigured) {
+        if (isFirebaseConfigured) CredentialManager.create(context) else null
+    }
     var isSigningIn by remember { mutableStateOf(false) }
     var authError by remember { mutableStateOf<String?>(null) }
+    val firebaseMissingNotice = dawrakString(R.string.firebase_not_configured_notice)
 
     val slides = listOf(
         Triple(Icons.Default.Schedule, R.string.onboarding_slide1_title, R.string.onboarding_slide1_body),
@@ -106,7 +110,7 @@ fun WelcomeAuthScreen(
                     .height(270.dp)
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.img_dawrak_hero_1796479195509),
+                    painter = painterResource(id = R.drawable.img_dawrak_hero),
                     contentDescription = dawrakString(R.string.brand_title),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
@@ -308,6 +312,10 @@ fun WelcomeAuthScreen(
             ) {
                 Button(
                     onClick = {
+                        if (!isFirebaseConfigured || credentialManager == null) {
+                            authError = firebaseMissingNotice
+                            return@Button
+                        }
                         authError = null
                         isSigningIn = true
                         GoogleAuthHelper.onGoogleSignInClicked(
@@ -367,11 +375,31 @@ fun WelcomeAuthScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
+                if (!isFirebaseConfigured && authError == null) {
+                    Surface(
+                        color = tokens.goldContainer,
+                        shape = MaterialTheme.shapes.small,
+                        border = BorderStroke(1.dp, tokens.gold.copy(alpha = 0.5f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("firebase_not_configured_banner")
+                    ) {
+                        Text(
+                            text = firebaseMissingNotice,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(12.dp)
+                        )
+                    }
+                }
+
                 if (authError != null) {
                     Surface(
                         color = tokens.errorContainer,
                         shape = MaterialTheme.shapes.small,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("welcome_auth_error_banner")
                     ) {
                         Text(
                             text = authError.orEmpty(),
