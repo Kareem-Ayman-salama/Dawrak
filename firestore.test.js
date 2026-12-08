@@ -374,3 +374,287 @@ test("7. Terminal state locking prevents mutating COMPLETED bookings and allows 
     })
   );
 });
+
+// ==================== PHASE 02 NEGATIVE AUTHORIZATION & SECURITY AUDIT SUITE ====================
+
+test("8. [queueStates] Negative guards + BUG-006 reproduction (unaffiliated user can overwrite queueStates)", async () => {
+  await seedSalonAndUsers();
+  const anonDb = getDb(testEnv.unauthenticatedContext());
+  const bobDb = getDb(testEnv.authenticatedContext("bob_uid"));
+
+  // Enforced negative guards:
+  await assertFails(
+    anonDb.doc("salons/salon_bg/queueStates/barber_1").set({ salonId: "salon_bg", paused: true })
+  );
+  await assertFails(
+    bobDb.doc("salons/salon_bg/queueStates/barber_1").delete()
+  );
+  await assertFails(
+    bobDb.doc("salons/salon_bg/queueStates/barber_1").update({ salonId: "other_salon" })
+  );
+
+  // [AUDIT REPRO BUG-006] Unaffiliated customer Bob CAN currently corrupt/wipe salon_bg queueStates!
+  // firestore.rules L174 only checks: isSignedIn() && request.resource.data.salonId == salonId
+  await assertSucceeds(
+    bobDb.doc("salons/salon_bg/queueStates/barber_1").update({
+      salonId: "salon_bg",
+      paused: true,
+      waitingCount: 0,
+      estimatedWaitMinutesForNewJoiner: 0,
+      tickets: [],
+      updatedAt: new Date(),
+    })
+  );
+});
+
+test("9. [appointmentSlots] Negative guards + BUG-007 reproduction (unauthorized slot cancellation & calendar stuffing)", async () => {
+  await seedSalonAndUsers();
+  const bobDb = getDb(testEnv.authenticatedContext("bob_uid"));
+
+  // Enforced negative guards:
+  await assertFails(
+    bobDb.doc("salons/salon_bg/appointmentSlots/barber_1_2026-06-20_900").delete()
+  );
+  await assertFails(
+    bobDb.doc("salons/salon_bg/appointmentSlots/barber_1_2026-06-20_900").update({
+      bookingId: "hijacked_booking",
+    })
+  );
+  await assertFails(
+    bobDb.doc("salons/salon_bg/appointmentSlots/barber_1_2026-06-20_960").set({
+      salonId: "salon_bg",
+      barberId: "barber_1",
+      dateKey: "2026-06-20",
+      startMillis: Date.now() + 7200000,
+      endMillis: Date.now() + 9000000,
+      bookingId: "fake_inactive",
+      active: false,
+      createdAt: new Date(),
+    })
+  );
+
+  // [AUDIT REPRO BUG-007a] Unaffiliated Bob CAN deactivate Alice's active appointment slot!
+  // firestore.rules L186-188 lacks booking ownership verification.
+  await assertSucceeds(
+    bobDb.doc("salons/salon_bg/appointmentSlots/barber_1_2026-06-20_900").update({
+      active: false,
+    })
+  );
+
+  // [AUDIT REPRO BUG-007b] Unaffiliated Bob CAN stuff fake active slots blocking barber_1's calendar without a booking!
+  await assertSucceeds(
+    bobDb.doc("salons/salon_bg/appointmentSlots/barber_1_2026-06-20_1020").set({
+      salonId: "salon_bg",
+      barberId: "barber_1",
+      dateKey: "2026-06-20",
+      startMillis: Date.now() + 10800000,
+      endMillis: Date.now() + 12600000,
+      bookingId: "nonexistent_dos_booking",
+      active: true,
+      createdAt: new Date(),
+    })
+  );
+});
+
+test("10. [staffInvites] Negative authorization guards for invite creation, listing, wrong email, and replay", async () => {
+  await seedSalonAndUsers();
+  const bobDb = getDb(
+    testEnv.authenticatedContext("bob_uid", {
+      email: "bob@example.com",
+      email_verified: true,
+    })
+  );
+  const mohamedDb = getDb(
+    testEnv.authenticatedContext("mohamed_uid", {
+      email: "mohamed@example.com",
+      email_verified: true,
+    })
+  );
+
+  // Non-owner cannot list, create, or delete staff invites
+  await assertFails(bobDb.collection("staffInvites").get());
+  await assertFails(
+    bobDb.doc("staffInvites/INV-FAKE").set({
+      salonId: "salon_bg",
+      barberId: "barber_unlinked",
+      ownerId: "bob_uid",
+      targetEmail: "bob@example.com",
+      redeemed: false,
+      redeemedByUid: "",
+    })
+  );
+  await assertFails(bobDb.doc("staffInvites/INV-TEST1").delete());
+
+  // Wrong verified email cannot redeem targeted invite
+  await assertFails(
+    bobDb.doc("staffInvites/INV-TEST1").update({
+      redeemed: true,
+      redeemedByUid: "bob_uid",
+    })
+  );
+
+  // Valid target email redeems once; second redemption attempt fails
+  await assertSucceeds(
+    mohamedDb.doc("staffInvites/INV-TEST1").update({
+      redeemed: true,
+      redeemedByUid: "mohamed_uid",
+    })
+  );
+  await assertFails(
+    mohamedDb.doc("staffInvites/INV-TEST1").update({
+      redeemed: true,
+      redeemedByUid: "mohamed_uid",
+    })
+  );
+});
+
+test("11. [staffInvites & salons] BUG-008 reproduction (unlinked barber hijack + salon staffUids escalation)", async () => {
+  await seedSalonAndUsers();
+  const evilDb = getDb(
+    testEnv.authenticatedContext("evil_uid", {
+      email: "evil@attacker.com",
+      email_verified: true,
+    })
+  );
+
+  // [AUDIT REPRO BUG-008a] Attacker hijacks unlinked barber_unlinked WITHOUT any invite code!
+  // firestore.rules L158-162 only checks resource.data.staffUid == '' && request.resource.data.staffUid == uid().
+  await assertSucceeds(
+    evilDb.doc("salons/salon_bg/barbers/barber_unlinked").update({
+      staffUid: "evil_uid",
+      updatedAt: new Date(),
+    })
+  );
+
+  // [AUDIT REPRO BUG-008b] Attacker adds self to salons/salon_bg.staffUids using INV-TEST1
+  // (targeted at mohamed@example.com!) because firestore.rules L138-143 never verifies invite.redeemedByUid == uid()
+  // or that existing staffUids are preserved!
+  await assertSucceeds(
+    evilDb.doc("salons/salon_bg").update({
+      staffUids: ["owner_uid", "barber_uid", "evil_uid"],
+      lastRedeemedInviteCode: "INV-TEST1",
+      updatedAt: new Date(),
+    })
+  );
+
+  // Having hijacked staffUids, attacker can now legally promote their own user profile to BARBER of salon_bg!
+  await assertSucceeds(
+    evilDb.doc("users/evil_uid").set({
+      userId: "evil_uid",
+      displayName: "Evil Barber",
+      email: "evil@attacker.com",
+      phone: "",
+      role: "BARBER",
+      preferredLanguage: "en",
+      managedSalonId: "salon_bg",
+      linkedBarberId: "barber_unlinked",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    })
+  );
+});
+
+test("12. [bookings] Negative authorization guards for cross-customer updates, self-escalation, field tampering, and deletes", async () => {
+  await seedSalonAndUsers();
+  const aliceDb = getDb(testEnv.authenticatedContext("alice_uid"));
+  const bobDb = getDb(testEnv.authenticatedContext("bob_uid"));
+  const ownerDb = getDb(testEnv.authenticatedContext("owner_uid"));
+
+  // Bob cannot cancel Alice's booking
+  await assertFails(
+    bobDb.doc("bookings/bk_alice").update({
+      status: "CANCELLED",
+      updatedAt: new Date(),
+    })
+  );
+
+  // Alice cannot promote her own booking to IN_PROGRESS or COMPLETED
+  await assertFails(
+    aliceDb.doc("bookings/bk_alice").update({
+      status: "IN_PROGRESS",
+      updatedAt: new Date(),
+    })
+  );
+  await assertFails(
+    aliceDb.doc("bookings/bk_alice").update({
+      status: "COMPLETED",
+      updatedAt: new Date(),
+    })
+  );
+
+  // Alice cannot tamper with price snapshot or queueOrder while cancelling
+  await assertFails(
+    aliceDb.doc("bookings/bk_alice").update({
+      status: "CANCELLED",
+      servicePriceSnapshot: 0,
+      updatedAt: new Date(),
+    })
+  );
+
+  // Owner cannot rewrite immutable customerId or salonId on an existing booking
+  await assertFails(
+    ownerDb.doc("bookings/bk_alice").update({
+      customerId: "bob_uid",
+      updatedAt: new Date(),
+    })
+  );
+  await assertFails(
+    ownerDb.doc("bookings/bk_alice").update({
+      salonId: "other_salon",
+      updatedAt: new Date(),
+    })
+  );
+
+  // Deletes on bookings are universally denied
+  await assertFails(aliceDb.doc("bookings/bk_alice").delete());
+  await assertFails(ownerDb.doc("bookings/bk_alice").delete());
+});
+
+test("13. [notifications] BUG-015 reproduction (any salon owner can inject notifications into unrelated users)", async () => {
+  await seedSalonAndUsers();
+  const evilDb = getDb(testEnv.authenticatedContext("evil_uid"));
+
+  // Attacker creates their own legitimate salon "salon_evil"
+  await assertSucceeds(
+    evilDb.doc("salons/salon_evil").set({
+      salonCode: "EVIL99",
+      nameEn: "Evil Salon",
+      nameAr: "صالون",
+      ownerId: "evil_uid",
+      staffUids: ["evil_uid"],
+      open: true,
+      disabled: false,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    })
+  );
+
+  // [AUDIT REPRO BUG-015] Attacker injects phishing/spam notification into Alice's private inbox
+  // because firestore.rules L69-74 only checks isSalonStaff(request.resource.data.salonId)
+  await assertSucceeds(
+    evilDb.doc("users/alice_uid/notifications/spam_1").set({
+      userId: "alice_uid",
+      salonId: "salon_evil",
+      titleEn: "Phishing Alert",
+      bodyEn: "Click here",
+      read: false,
+      createdAt: new Date(),
+    })
+  );
+});
+
+test("14. [bookings] BUG-016 reproduction (barber can modify servicePriceSnapshot & bypass workflow state edges)", async () => {
+  await seedSalonAndUsers();
+  const barberDb = getDb(testEnv.authenticatedContext("barber_uid"));
+
+  // [AUDIT REPRO BUG-016] firestore.rules L224-228 permits salonStaff to modify arbitrary booking fields
+  // (e.g., tampering with servicePriceSnapshot and jumping directly from WAITING -> COMPLETED)
+  await assertSucceeds(
+    barberDb.doc("bookings/bk_alice").update({
+      status: "COMPLETED",
+      servicePriceSnapshot: 9999,
+      updatedAt: new Date(),
+    })
+  );
+});
+
